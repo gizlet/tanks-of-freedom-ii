@@ -21,11 +21,13 @@ The game is copyright © 2025 P1X. Upstream licenses the code and most graphics 
 
 ## R36S performance check
 
-The upstream game requests a 1280×800 base viewport, 4× MSAA and screen-space lighting effects. Compatibility rendering is the starting point for the Mali-G31 on Gizlet OS. The stock Godot Linux build needs a display server. On the R36S, use an ARM64 Godot build with a Wayland compositor on DRM/KMS and confirm that the renderer reports Panfrost.
+The upstream project sets a 1280×800 base viewport. Its default game settings enable shadows, decoration shadows and 2× MSAA. Compatibility rendering is the starting point for the Mali-G31 on Gizlet OS. The stock Godot Linux build needs a display server. On the R36S, use an ARM64 Godot build with a Wayland compositor on DRM/KMS and confirm that the renderer reports Panfrost.
 
 1. Start at 640×480 and check that the menu text and controller focus are usable.
 2. Play the opening campaign mission for one minute. Pan and zoom the camera, move several units and wait through an AI turn. Record steady frame rate, pauses and peak memory.
 3. Repeat on a larger map with more units. Aim for 30 FPS during ordinary play and check first-use stutters separately.
-4. Use the same map and camera position to compare against a run with MSAA disabled if the first run has visible slowdowns.
+4. Compare the same map and camera movements with MSAA and both shadow settings disabled. Upstream already uses these settings on Steam Deck.
+
+The pinned revision imported and reached the main menu on an Apple M2 Max with Godot 4.7.2 in Compatibility mode at a requested window size of 640×480. The startup log noted an HDR texture conversion and unavailable lighting and depth-of-field effects. Forced exit reported unreleased resources.
 
 R36S results are pending a run on the physical device.
